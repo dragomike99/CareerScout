@@ -1,73 +1,151 @@
+<p align="center">
+  <img src="assets/careerscout-logo.png" alt="CareerScout Logo" width="200"/>
+</p>
 
--------------------------------------------------------------------
+<h1 align="center">CareerScout</h1>
 
-🚀 Career Scout - IA Job Matching Tool
+<p align="center">
+  Herramienta de matching de empleos con inteligencia artificial:
+  scraping de LinkedIn + evaluación de compatibilidad (Match Score) vía Groq
+  + notificaciones por Telegram.
+</p>
 
-Career Scout es un proyecto de ingeniería de software diseñado para automatizar la búsqueda de empleo y el análisis de compatibilidad (Match Score) entre vacantes y perfiles profesionales híbridos.
+<p align="center">
+  <img src="https://img.shields.io/badge/license-GPL-3.0-blue.svg" alt="License: GPL-3.0"/>
+  <img src="https://img.shields.io/badge/language-Python%203.13-blue.svg" alt="Python 3.13"/>
+  <img src="https://img.shields.io/badge/status-initial--version-green.svg" alt="Status"/>
+</p>
 
-🛠️ Bases del Proyecto y Arquitectura
-1. Infraestructura de Desarrollo
+---
 
-Lenguaje: Python 3.13 (Versión oficial de Windows).
+## ¿Qué es CareerScout?
 
-Entorno Virtual (venv): Se utiliza para aislar las librerías del proyecto y evitar conflictos de versiones (especialmente con entornos como MSYS2).
+CareerScout es un proyecto de software independiente diseñado para automatizar la búsqueda de empleo y el análisis de compatibilidad (**Match Score**) entre vacantes públicas y un perfil profesional híbrido. Fue desarrollado originalmente como herramienta propia y se conserva como proyecto independiente.
 
-Gestor de Paquetes: pip actualizado para manejar instalaciones de archivos binarios (wheels).
+El proyecto combina tres módulos principales:
 
----------------------------------------------------------------------
+1. **Extracción de vacantes** — Navegación automatizada de LinkedIn Jobs mediante Selenium y ChromeDriver, con filtros dinámicos por URL (rol, ubicación, trabajo remoto `f_WT=2`).
+2. **Análisis de IA** — Evaluación de cada vacante contra el perfil del usuario usando Groq (modelo Llama-3.3-70b-versatile), devolviendo un Match Score numérico (0–100 %), una justificación breve y un consejo específico para el CV.
+3. **Notificaciones** — Envío de alertas por Telegram (Bot API) cuando el Match Score supera un umbral configurado.
 
-2. Módulo de Extracción (Web Scraping)
+## Funcionalidades verificadas
 
-Selenium 4: Motor principal para la automatización del navegador Chrome.
+| Funcionalidad | Descripción |
+|---------------|-------------|
+| Scraping de LinkedIn | Extracción de ofertas de empleo de LinkedIn Jobs con Selenium 4 y ChromeDriver automatizado. |
+| Análisis de compatibilidad | Envío del título, descripción y perfil al modelo Llama-3.3-70b-versatile vía API de Groq. |
+| Match Score | Puntuación numérica (0–100 %) con razón y consejo para el CV. Umbrales diferenciados (75 % software, 55 % otras categorías). |
+| Deduplicación | Registro de enlaces ya analizados en `vistos.txt` para no repetir vacantes. |
+| Notificaciones Telegram | Envío de matches por Telegram Bot API cuando el score supera el umbral. |
+| Carga segura de credenciales | Variables de entorno desde `.env` (no versionado) mediante `env_loader.py`, sin dependencias externas. |
+| Scripts de prueba | `test_groq.py`, `test_gemini.py`, `test_telegram.py` para validar conexión con cada servicio. |
 
-WebDriver Manager: Biblioteca que automatiza la descarga y actualización del driver de Chrome, eliminando la necesidad de configuraciones manuales de rutas.
+## Tecnologías utilizadas
 
-Estrategia de Búsqueda: Navegación por el portal público de LinkedIn con filtros dinámicos por URL (f_WT=2 para trabajo remoto) para minimizar el riesgo de bloqueos.
+| Categoría | Tecnología |
+|-----------|------------|
+| Lenguaje | Python 3.13 |
+| Scraping | Selenium 4, webdriver-manager, ChromeDriver |
+| IA / LLM | Groq API (modelo Llama-3.3-70b-versatile) |
+| Notificaciones | Telegram Bot API |
+| Gestión de secretos | Archivo `.env` (no versionado) + `env_loader.py` |
+| Dependencias principales | `requests`, `selenium`, `webdriver-manager`, `groq`, `google-genai` |
 
--------------------------------------------------------------------------
+## Instalación y configuración
 
-3. Módulo de Inteligencia Artificial (El Cerebro)
+1. Clona el repositorio:
 
-Groq API: Elegido sobre Gemini por su alta velocidad de inferencia y mayor estabilidad en el plan gratuito.
+   ```bash
+   git clone https://github.com/dragomike99/CareerScout.git
+   cd CareerScout
+   ```
 
-Modelo: Llama-3.3-70b-versatile.
+2. Crea y activa un entorno virtual:
 
-Por qué: Sus 70 mil millones de parámetros permiten entender el valor de un perfil híbrido (Ingeniería + Cine) con mayor precisión que modelos más pequeños.
+   ```bash
+   python -m venv venv
+   # Windows:
+   .\venv\Scripts\Activate.ps1
+   # Linux/macOS:
+   source venv/bin/activate
+   ```
 
-Prompt Engineering: Estructura de instrucciones diseñada para devolver datos específicos (Score, Justificación, Mejora de CV).
+3. Instala las dependencias:
 
----------------------------------------------------------------------------
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-📝 Resumen del Progreso Técnico
+4. Configura las credenciales:
 
-Limpieza de Sistema: Se eliminaron versiones redundantes de Python para asegurar que el comando python apunte a la versión 3.13 estable.
+   - Copia `.env.example` a `.env`:
 
-Configuración de PATH: Se configuraron las variables de entorno de Windows para permitir el uso de scripts de automatización en PowerShell.
+     ```bash
+     copy .env.example .env   # Windows
+     cp .env.example .env     # Linux/macOS
+     ```
 
-Hito de Scraper: Se logró extraer con éxito títulos de empleo reales de LinkedIn en tiempo real.
+   - Edita `.env` y agrega tus claves reales:
 
-Hito de IA: Se configuró la comunicación con Groq, validando que el modelo entiende y valora el perfil del usuario.
+     ```
+     GROQ_API_KEY=tu_clave_de_groq
+     GEMINI_API_KEY=tu_clave_de_gemini
+     TELEGRAM_BOT_TOKEN=tu_token_de_bot
+     TELEGRAM_CHAT_ID=tu_chat_id
+     ```
 
------------------------------------------------------------------------------
+   - ⚠️ El archivo `.env` **no se sube a GitHub** (está incluido en `.gitignore`). Nunca compartas tus claves reales.
 
-🚦 Próximos Pasos para Optimización
+5. Revisa `perfil.py` con tu información profesional (`CV_TEXTO`) antes de ejecutar el proyecto.
 
-[ ] Módulo de Notificación: Integrar un Bot de Telegram para recibir alertas en el móvil cuando el Match Score sea > 80%.
+## Forma de ejecución
 
-[ ] Persistencia de Datos: Guardar los empleos ya analizados en un archivo CSV o base de datos ligera (SQLite) para no repetir análisis de la misma vacante.
+- Ejecutar el motor principal (scraper + análisis de IA + notificaciones):
 
-[ ] Manejo de Antiscraping: Implementar pausas aleatorias y rotación de User-Agents más avanzada si LinkedIn empieza a mostrar CAPTCHAs.
+  ```bash
+  python CareerScout_Pro.py
+  ```
 
-[ ] Filtro de Roles: Optimizar la búsqueda para encontrar roles de Creative Technologist o Technical Director en el área de VFX/Cine.
+- Ejecutar el scraper alternativo de LinkedIn:
 
-------------------------------------------------------------------------------
+  ```bash
+  python scraper_linkedin.py
+  ```
 
-💻 Comandos Útiles (Referencia Rápida)
+- Probar conexión con Groq:
 
-Activar Entorno: .\venv\Scripts\Activate.ps1
+  ```bash
+  python test_groq.py
+  ```
 
-Correr Scraper: python scraper_linkedin.py
+- Probar conexión con Gemini:
 
-Actualizar Librerías: pip install --upgrade selenium webdriver-manager groq
+  ```bash
+  python test_gemini.py
+  ```
 
-correr el nuevo scrapper: python CareerScout_Pro.py
+- Probar envío por Telegram:
+
+  ```bash
+  python test_telegram.py
+  ```
+
+## Estado del proyecto
+
+Proyecto en versión inicial. Funcionalidad core verificada: scraping de LinkedIn, análisis de IA con Groq, deduplicación y notificaciones por Telegram. Conservado como proyecto independiente.
+
+## Limitaciones conocidas
+
+- Depende de la estructura HTML de LinkedIn; cambios en el sitio pueden afectar el scraper.
+- Requiere claves de API activas de Groq (y opcionalmente de Gemini y Telegram).
+- El modo headless del navegador está comentado por defecto en `CareerScout_Pro.py`.
+- No persiste resultados en base de datos; solo registra enlaces vistos en `vistos.txt`.
+- `perfil.py` contiene información personal del autor original. Revisar y adecuar antes de uso público.
+
+## Licencia
+
+Este proyecto está bajo la **Licencia Pública General de GNU v3.0 (GPL-3.0)**. Consulta el archivo [`LICENSE`](LICENSE) para el texto completo.
+
+Copyright (C) 2026 dragomike99.
+
+Este programa es software libre: puedes redistribuirlo y/o modificarlo bajo los términos de la GNU General Public License publicada por la Free Software Foundation, ya sea la versión 3 de la Licencia, o (a tu opción) cualquier versión posterior.

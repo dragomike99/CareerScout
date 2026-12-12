@@ -13,6 +13,9 @@ __pycache__/
 .env
 .env.local
 
+# Perfil personal (no versionar datos personales)
+perfil.py
+
 # Datos generados por la app
 vistos.txt
 *.csv

@@ -96,7 +96,40 @@ El proyecto combina tres módulos principales:
 
    - ⚠️ El archivo `.env` **no se sube a GitHub** (está incluido en `.gitignore`). Nunca compartas tus claves reales.
 
-5. Revisa `perfil.py` con tu información profesional (`CV_TEXTO`) antes de ejecutar el proyecto.
+5. Configura tu perfil profesional (`perfil.py`):
+
+   - Copia la plantilla de ejemplo:
+
+     ```bash
+     copy perfil.py.example perfil.py   # Windows
+     cp perfil.py.example perfil.py     # Linux/macOS
+     ```
+
+   - Edita `perfil.py` y completa `CV_TEXTO` con tu información profesional.
+
+   - ⚠️ **Privacidad:** `perfil.py` puede contener datos personales. Está excluido del
+     control de versiones mediante `.gitignore`. **Nunca hagas commit de `perfil.py`**
+     con información real. Tu perfil personal permanece únicamente en tu entorno local.
+
+6. Configura las variables de entorno (`.env`):
+
+   - Copia `.env.example` a `.env`:
+
+     ```bash
+     copy .env.example .env   # Windows
+     cp .env.example .env     # Linux/macOS
+     ```
+
+   - Edita `.env` y agrega tus claves reales:
+
+     ```
+     GROQ_API_KEY=tu_clave_de_groq
+     GEMINI_API_KEY=tu_clave_de_gemini
+     TELEGRAM_BOT_TOKEN=tu_token_de_bot
+     TELEGRAM_CHAT_ID=tu_chat_id
+     ```
+
+   - ⚠️ El archivo `.env` **no se sube a GitHub** (está incluido en `.gitignore`). Nunca compartas tus claves reales.
 
 ## Forma de ejecución
 

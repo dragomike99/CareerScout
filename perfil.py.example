@@ -1,0 +1,27 @@
+# perfil.py.example - Ejemplo de perfil profesional para CareerScout
+#
+# Copia este archivo como perfil.py y completa con tu información personal:
+#
+#   copy perfil.py.example perfil.py      # Windows
+#   cp perfil.py.example perfil.py        # Linux/macOS
+#
+# Luego edita perfil.py con tus datos. Nunca hagas commit de perfil.py
+# con información real: está excluido por .gitignore.
+
+CV_TEXTO = """
+# PERFIL PROFESIONAL: [Tu nombre aquí]
+
+## RESUMEN
+[Breve resumen de tu perfil profesional]
+
+## STACK TÉCNICO
+- Lenguajes: [tus lenguajes de programación]
+- Herramientas: [tus herramientas de desarrollo]
+- Formación: [tu formación académica]
+
+## STACK CREATIVO
+- [Tus habilidades creativas]
+
+## EXPERIENCIA & EDUCACIÓN
+- [Tu experiencia y educación]
+"""

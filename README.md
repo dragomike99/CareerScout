@@ -107,29 +107,8 @@ El proyecto combina tres módulos principales:
 
    - Edita `perfil.py` y completa `CV_TEXTO` con tu información profesional.
 
-   - ⚠️ **Privacidad:** `perfil.py` puede contener datos personales. Está excluido del
-     control de versiones mediante `.gitignore`. **Nunca hagas commit de `perfil.py`**
-     con información real. Tu perfil personal permanece únicamente en tu entorno local.
-
-6. Configura las variables de entorno (`.env`):
-
-   - Copia `.env.example` a `.env`:
-
-     ```bash
-     copy .env.example .env   # Windows
-     cp .env.example .env     # Linux/macOS
-     ```
-
-   - Edita `.env` y agrega tus claves reales:
-
-     ```
-     GROQ_API_KEY=tu_clave_de_groq
-     GEMINI_API_KEY=tu_clave_de_gemini
-     TELEGRAM_BOT_TOKEN=tu_token_de_bot
-     TELEGRAM_CHAT_ID=tu_chat_id
-     ```
-
-   - ⚠️ El archivo `.env` **no se sube a GitHub** (está incluido en `.gitignore`). Nunca compartas tus claves reales.
+   - ⚠️ **Privacidad:** `perfil.py` está excluido del control de versiones mediante `.gitignore`.
+     Tu perfil personal permanece únicamente en tu entorno local.
 
 ## Forma de ejecución
 
@@ -173,7 +152,7 @@ Proyecto en versión inicial. Funcionalidad core verificada: scraping de LinkedI
 - Requiere claves de API activas de Groq (y opcionalmente de Gemini y Telegram).
 - El modo headless del navegador está comentado por defecto en `CareerScout_Pro.py`.
 - No persiste resultados en base de datos; solo registra enlaces vistos en `vistos.txt`.
-- `perfil.py` contiene información personal del autor original. Revisar y adecuar antes de uso público.
+- `perfil.py` es una plantilla generica. Copia `perfil.py.example` como `perfil.py` y completa tu propio perfil profesional antes de usar el proyecto.
 
 ## Licencia
 
